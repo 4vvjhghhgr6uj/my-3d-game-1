@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #87ceeb;
+  font-family: system-ui, sans-serif;
+}
+canvas { display: block; width: 100%; height: 100%; }
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #111827;
+  color: white;
+  z-index: 20;
+  font-size: 20px;
+}
+#hud {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(0,0,0,.42);
+  color: white;
+  backdrop-filter: blur(5px);
+}
+.title { font-weight: 800; margin-bottom: 4px; }
+.hint { font-size: 12px; opacity: .85; }
+
+#touchControls { display: none; }
+@media (pointer: coarse) {
+  #touchControls {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+  #joystick {
+    position: absolute;
+    left: 22px;
+    bottom: 24px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.20);
+    border: 2px solid rgba(255,255,255,.35);
+    pointer-events: auto;
+    touch-action: none;
+  }
+  #stick {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    left: 31px;
+    top: 31px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.65);
+  }
+  #up,#down,#left,#right {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border: 0;
+    border-radius: 14px;
+    background: rgba(0,0,0,.38);
+    color: white;
+    font-size: 24px;
+    pointer-events: auto;
+    touch-action: none;
+  }
+  #up { right: 84px; bottom: 146px; }
+  #down { right: 84px; bottom: 26px; }
+  #left { right: 144px; bottom: 86px; }
+  #right { right: 24px; bottom: 86px; }
+  #hud .hint { display: none; }
+}
